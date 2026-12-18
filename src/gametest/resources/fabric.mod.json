@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "potion_arrows_gametest",
+  "version": "1.0.0",
+  "name": "Potion Arrows game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "potionarrows.gametest.PotionArrowsGameTests"
+    ]
+  },
+  "depends": {
+    "potion_arrows": "*"
+  }
+}

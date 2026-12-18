@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Example mod of the template: a tally stick that counts up to five.",
+  "authors": [
+    {
+      "name": "braiso-22",
+      "contact": {
+        "email": "braisfv22@gmail.com"
+      }
+    }
+  ],
+  "license": "MIT",
+  "contact": {
+    "sources": "https://github.com/braiso-22/potion-arrows",
+    "issues": "https://github.com/braiso-22/potion-arrows/issues"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "potionarrows.PotionArrowsFabric"
+      }
+    ]
+  },
+  "mixins": [
+    "potion_arrows.mixins.json"
+  ],
+  "accessWidener": "potion_arrows.ct",
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "fabric-language-kotlin": ">=${flk}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  }
+}

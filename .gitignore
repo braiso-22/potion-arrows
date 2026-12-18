@@ -1,0 +1,19 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+out/
+.DS_Store
+.fabric/
+.kotlin/
+logs/
+
+# Recorded by scripts/record-videos.sh
+videos/
+
+# Local secrets (Modrinth token)
+.config/
+
+# Cache of Fabric data generation (the generated files are committed)
+src/generated/*/.cache/

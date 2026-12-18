@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "potionarrows.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
