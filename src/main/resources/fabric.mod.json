@@ -3,7 +3,7 @@
   "id": "${id}",
   "version": "${version}",
   "name": "${name}",
-  "description": "Arrows that burst like a splash potion wherever they land.",
+  "description": "The fletching table makes arrows that break like a splash or lingering potion.",
   "authors": [
     {
       "name": "braiso-22",

@@ -1,12 +1,15 @@
 # Potion Arrows
 
-Arrows that burst like a splash potion wherever they land.
+A use for the fletching table at last: combine arrows with splash or lingering potions and get
+arrows that break like a potion wherever they land.
 
-> **Prototype.** Only the splash arrow exists so far, taken from the creative tab; the fletching
-> table comes next. See [the requirements](docs/requisitos/flechas.md) (in Spanish).
+- **Splash arrow** (4 arrows + a splash potion): bursts like a splash potion, affecting the target
+  and anyone within reach, with the potion's full duration.
+- **Area arrow** (4 arrows + a splash potion + dragon's breath, or 4 arrows + a lingering potion):
+  leaves a lingering cloud, like a lingering potion.
 
-- **Splash arrow:** hits a mob, a player or a block and bursts like a splash potion of its potion,
-  affecting the target and anyone within reach. It cannot be picked up.
+Right-click a fletching table to open it. The arrows cannot be picked up after they land. Vanilla
+tipped arrows are unchanged.
 
 ## Development
 

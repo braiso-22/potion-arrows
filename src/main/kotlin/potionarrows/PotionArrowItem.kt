@@ -12,14 +12,21 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.alchemy.PotionContents
 import net.minecraft.world.item.alchemy.Potions
 import net.minecraft.world.level.Level
+import potionarrows.domain.ArrowKind
 
-/** A splash arrow in the inventory: like a vanilla tipped arrow, the potion is in the stack. */
-class SplashArrowItem(properties: Properties) : ArrowItem(properties) {
+/** A splash or area arrow in the inventory: like a vanilla tipped arrow, the potion is in the stack. */
+class PotionArrowItem(properties: Properties, val kind: ArrowKind) : ArrowItem(properties) {
     override fun createArrow(level: Level, itemStack: ItemStack, owner: LivingEntity, firedFromWeapon: ItemStack?): AbstractArrow =
-        SplashArrow(level, owner, itemStack.copyWithCount(1), firedFromWeapon)
+        when (kind) {
+            ArrowKind.SPLASH -> SplashArrow(level, owner, itemStack.copyWithCount(1), firedFromWeapon)
+            ArrowKind.AREA -> AreaArrow(level, owner, itemStack.copyWithCount(1), firedFromWeapon)
+        }
 
     override fun asProjectile(level: Level, position: Position, itemStack: ItemStack, direction: Direction): Projectile =
-        SplashArrow(level, position.x(), position.y(), position.z(), itemStack.copyWithCount(1), null)
+        when (kind) {
+            ArrowKind.SPLASH -> SplashArrow(level, position.x(), position.y(), position.z(), itemStack.copyWithCount(1), null)
+            ArrowKind.AREA -> AreaArrow(level, position.x(), position.y(), position.z(), itemStack.copyWithCount(1), null)
+        }
 
     override fun getDefaultInstance(): ItemStack =
         super.getDefaultInstance().apply { set(DataComponents.POTION_CONTENTS, PotionContents(Potions.POISON)) }

@@ -74,14 +74,20 @@ Minecraft mod (Fabric + NeoForge) in Kotlin, made from the template
 
 # This mod
 
-Potion Arrows: arrows that burst like a potion. Idea: `docs/idea.md`; decisions and what the first
-prototype assumes: `docs/requisitos/flechas.md`.
+Potion Arrows: the fletching table makes arrows that break like a potion. Idea: `docs/idea.md`;
+decisions: `docs/requisitos/flechas.md`.
 
-- Rules in `potionarrows.domain` (`Fletching`: which arrow the fletching table makes).
-- `SplashArrowItem` → `SplashArrow` (own entity type): on any hit it bursts through vanilla's
-  `ThrownSplashPotion.onHitAsPotion`, never added to the world, and is discarded.
-- `client.SplashArrowRenderer` draws it as a vanilla tipped arrow. Renderers are registered with
-  `EntityRendererRegistry` / `EntityRenderersEvent.RegisterRenderers` up to 26.3 and in the client
-  registry `ENTITY_RENDERER` since 26.4.
-- Item names reuse vanilla's per-potion keys (`item.potion_arrows.splash_arrow.effect.<potion>`),
+- Rules in `potionarrows.domain` (`Fletching`: what arrows and a potion make).
+- `PotionArrowItem` → `PotionArrow` (`SplashArrow`, `AreaArrow`, an entity type each): on any hit a
+  thrown potion of vanilla, never added to the world, does the work (`onHitAsPotion`) and the arrow
+  is discarded.
+- `fletching.FletchingMenu` is an `ItemCombinerMenu` (like the smithing table); each loader's
+  right-click event calls `fletching.FletchingTable.use`, as the vanilla block has no class.
+- Client: `client.PotionArrowRenderer` (a vanilla tipped arrow) and `client.FletchingScreen`
+  (vanilla's `ItemCombinerScreen`). Registered through Fabric API / NeoForge events up to 26.3 and
+  through the client registries `ENTITY_RENDERER` and `MENU_SCREEN` since 26.4.
+- The screen's texture is drawn by `tools/fletching_table_gui.py`: change the script, not the PNG.
+- Item names reuse vanilla's per-potion keys (`item.potion_arrows.<arrow>.effect.<potion>`),
   generated from the vanilla tipped arrow names.
+- `PotionArrowsClientGameTests` opens the table with a real right click and takes screenshots
+  (`versions/<v>-fabric/build/run/clientGameTest/screenshots/`).

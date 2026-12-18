@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "potion_arrows:splash_arrow"
+    "potion_arrows:splash_arrow",
+    "potion_arrows:area_arrow"
   ]
 }
