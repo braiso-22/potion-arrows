@@ -74,5 +74,14 @@ Minecraft mod (Fabric + NeoForge) in Kotlin, made from the template
 
 # This mod
 
-Example mod of the template: a tally stick that counts up to five. Idea and decisions:
-`docs/idea.md`.
+Potion Arrows: arrows that burst like a potion. Idea: `docs/idea.md`; decisions and what the first
+prototype assumes: `docs/requisitos/flechas.md`.
+
+- Rules in `potionarrows.domain` (`Fletching`: which arrow the fletching table makes).
+- `SplashArrowItem` → `SplashArrow` (own entity type): on any hit it bursts through vanilla's
+  `ThrownSplashPotion.onHitAsPotion`, never added to the world, and is discarded.
+- `client.SplashArrowRenderer` draws it as a vanilla tipped arrow. Renderers are registered with
+  `EntityRendererRegistry` / `EntityRenderersEvent.RegisterRenderers` up to 26.3 and in the client
+  registry `ENTITY_RENDERER` since 26.4.
+- Item names reuse vanilla's per-potion keys (`item.potion_arrows.splash_arrow.effect.<potion>`),
+  generated from the vanilla tipped arrow names.

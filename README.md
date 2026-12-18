@@ -1,15 +1,12 @@
-# Example Mod
+# Potion Arrows
 
-> **Using this template** (delete this block in your mod):
-> 1. «Use this template» on GitHub, then clone the new repo.
-> 2. In `stonecutter.properties.toml` set `mod.id`, `mod.name`, `mod.package` and, when the mod is
->    on Modrinth, `publish.modrinth_id` (plus the `MODRINTH_TOKEN` secret on GitHub).
-> 3. Rename `examplemod` / `example_mod` in `src/` (packages, `fabric.mod.json`,
->    `neoforge.mods.toml`, the mixin config, `<mod id>.ct`, assets) and replace the example.
-> 4. Rewrite this README, `docs/idea.md` and the part of `CLAUDE.md` after the common block.
-> 5. Later changes of the template: `scripts/sync-template.sh`.
+Arrows that burst like a splash potion wherever they land.
 
-A tally stick that adds a mark each time you use it and starts again after five.
+> **Prototype.** Only the splash arrow exists so far, taken from the creative tab; the fletching
+> table comes next. See [the requirements](docs/requisitos/flechas.md) (in Spanish).
+
+- **Splash arrow:** hits a mob, a player or a block and bursts like a splash potion of its potion,
+  affecting the target and anyone within reach. It cannot be picked up.
 
 ## Development
 

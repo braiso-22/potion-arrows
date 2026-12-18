@@ -3,7 +3,7 @@
   "id": "${id}",
   "version": "${version}",
   "name": "${name}",
-  "description": "Example mod of the template: a tally stick that counts up to five.",
+  "description": "Arrows that burst like a splash potion wherever they land.",
   "authors": [
     {
       "name": "braiso-22",
@@ -23,6 +23,12 @@
       {
         "adapter": "kotlin",
         "value": "potionarrows.PotionArrowsFabric"
+      }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "potionarrows.PotionArrowsFabricClient"
       }
     ]
   },
